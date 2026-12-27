@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<style>
+  body { box-sizing: border-box; width: 280px; margin: 0; padding: 16px; background: #000; color: #fff; font: 14px Roboto, Arial, sans-serif; }
+  header { display: flex; align-items: center; gap: 10px; }
+  header img { width: 32px; height: 32px; border: 1px solid #333; border-radius: 8px; }
+  header b { font-size: 16px; flex: 1; }
+  header small { color: #a0a0a0; }
+  .opcao { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 24px; margin-top: 24px; }
+  .opcao:has(small) { align-items: flex-start; }
+  label { cursor: pointer; }
+  .opcao small { display: block; margin-top: 4px; color: #a0a0a0; font-size: 13px; line-height: 1.35; }
+  #ajuda { display: inline-grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; background: none; color: #a0a0a0; vertical-align: middle; }
+  #dica { display: none; position: absolute; left: 0; right: 0; bottom: calc(100% + 4px); padding: 10px 12px; border-radius: 8px; background: #2b2a30; font-size: 13px; line-height: 1.4; }
+  #ajuda:is(:hover, :focus-visible, [aria-expanded=true]) + #dica { display: block; }
+  input[type=checkbox] { appearance: none; width: 38px; height: 22px; border-radius: 11px; background: #444; position: relative; cursor: pointer; flex: none; margin: 0; }
+  input[type=checkbox]::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: left .15s; }
+  input[type=checkbox]:checked { background: #7c8cff; }
+  input[type=checkbox]:checked::after { left: 19px; }
+  select, button { background: #1d1c20; color: #fff; border: 1px solid #767676; border-radius: 8px; padding: 6px 8px; font: inherit; cursor: pointer; }
+</style>
+<header><img src="icones/icone48.png" alt=""><b>Droper Fix</b><small id="versao"></small></header>
+<div class="opcao"><label for="ativo">Extensão ligada</label> <input type="checkbox" id="ativo"></div>
+<div class="opcao"><label for="dias">Anunciado em</label>
+  <select id="dias">
+    <option value="0">Qualquer data</option>
+    <option value="7">Últimos 7 dias</option>
+    <option value="30">Últimos 30 dias</option>
+    <option value="90">Últimos 90 dias</option>
+  </select>
+</div>
+<div class="opcao">
+  <span>
+    <label for="filtroEstado">Filtro de Estado</label>
+    <button id="ajuda" type="button" aria-label="Ajuda sobre o Estado" aria-describedby="dica" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg></button>
+    <span id="dica" role="tooltip">Pare o mouse sobre um anúncio para ver o Estado do vendedor.</span>
+    <small id="limite">Em buscas com até 500 anúncios</small>
+  </span>
+  <input type="checkbox" id="filtroEstado" aria-describedby="limite">
+</div>
+<script src="popup.js"></script>
+</html>

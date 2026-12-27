@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Droper Fix",
+  "version": "1.13.0",
+  "description": "Organiza os anúncios por data, filtra por Estado e corrige o filtro Condição.",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://droper.app/*"
+      ],
+      "js": [
+        "conteudo.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://droper.app/*"
+      ],
+      "js": [
+        "ponte.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "icons": {
+    "16": "icones/icone16.png",
+    "32": "icones/icone32.png",
+    "48": "icones/icone48.png",
+    "128": "icones/icone128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icones/icone16.png",
+      "32": "icones/icone32.png",
+      "48": "icones/icone48.png",
+      "128": "icones/icone128.png"
+    },
+    "default_title": "Droper Fix",
+    "default_popup": "popup.html"
+  },
+  "permissions": [
+    "storage"
+  ]
+}
